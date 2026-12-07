@@ -1,14 +1,14 @@
 # Google Ads Performance Audit
 
 
-[🚀 View Live Demo](https://campaign-ads-performance-audit.streamlit.app/)
+# Google Ads Growth Agent
 
+An AI-powered performance marketing agent that analyzes Google Ads campaigns, identifies performance issues, and generates data-driven recommendations.
 
-Interactive performance audit built with Python, Pandas, and Streamlit for a simulated B2B financial acquisition account.
+🚀 **[Try the Live Demo](https://ads-growth-agent.streamlit.app/)**
 
-## Live Demo
+💻 **[View Source Code](https://github.com/mon920/google-ads-growth-agent)**
 
-[View the interactive Google Ads Performance Audit](https://campaign-ads-performance-audit.streamlit.app/)
 
 ## Business objective
 
