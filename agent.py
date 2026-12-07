@@ -84,8 +84,15 @@ def test_openai_connection():
     api_key = os.getenv("OPENAI_API_KEY")
 
     if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets["OPENAI_API_KEY"]
+        except Exception:
+            api_key = None
+
+    if not api_key:
         raise ValueError(
-            "No se encontró OPENAI_API_KEY en el archivo .env"
+            "No se encontró OPENAI_API_KEY en .env ni en Streamlit Secrets."
         )
 
     client = OpenAI(api_key=api_key)
@@ -384,9 +391,17 @@ def run_agent(
 
     api_key = os.getenv("OPENAI_API_KEY")
 
+    # Buscar la API Key en Streamlit Cloud si no existe en .env
+    if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets["OPENAI_API_KEY"]
+        except Exception:
+            api_key = None
+
     if not api_key:
         raise ValueError(
-            "No se encontró OPENAI_API_KEY en el archivo .env"
+            "No se encontró OPENAI_API_KEY en .env ni en Streamlit Secrets."
         )
 
     client = OpenAI(api_key=api_key)
@@ -482,4 +497,3 @@ def run_agent(
 
     # Mantener compatibilidad con las pruebas anteriores
     return response.output_text
-
